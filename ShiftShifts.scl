@@ -1,0 +1,31 @@
+﻿FUNCTION "ShiftShifts" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_TEMP 
+      i : Int;
+   END_VAR
+
+
+BEGIN
+	FOR "HMI_DB".#i := 99 TO 1 BY -1 DO
+	    "HMI_DB".Logs.Shift.Footage["HMI_DB".#i]       := "HMI_DB".Logs.Shift.Footage["HMI_DB".#i - 1];
+	    "HMI_DB".Logs.Shift.DateStamp["HMI_DB".#i]     := "HMI_DB".Logs.Shift.DateStamp["HMI_DB".#i - 1];
+	    "HMI_DB".Logs.Shift.AcceptedCoils["HMI_DB".#i] := "HMI_DB".Logs.Shift.AcceptedCoils["HMI_DB".#i - 1];
+	    "HMI_DB".Logs.Shift.RunTime["HMI_DB".#i]       := "HMI_DB".Logs.Shift.RunTime["HMI_DB".#i - 1];
+	    "HMI_DB".Logs.Shift.RejectedCoils["HMI_DB".#i] := "HMI_DB".Logs.Shift.RejectedCoils["HMI_DB".#i - 1];
+	    "HMI_DB".Logs.Shift.IdleTime["HMI_DB".#i]      :=  "HMI_DB".Logs.Shift.IdleTime["HMI_DB".#i - 1];
+	END_FOR;
+	
+	
+	// S7-1500 SCL Shift Register
+	(* FOR #i := 99 TO 1 BY -1 DO
+	    "HMI_DB".Logs.Shift.Footage[#i] :="HMI_DB".Logs.Shift.Footage[#i - 1];
+	    "HMI_DB".Logs.Shift.DateStamp[#i] :="HMI_DB".Logs.Shift.DateStamp[#i - 1];
+	    "HMI_DB".Logs.Shift.AcceptedCoils[#i] :="HMI_DB".Logs.Shift.AcceptedCoils[#i - 1];
+	    "HMI_DB".Logs.Shift.RunTime[#i] :="HMI_DB".Logs.Shift.RunTime[#i - 1];
+	    "HMI_DB".Logs.Shift.RejectedCoils[#i] :="HMI_DB".Logs.Shift.RejectedCoils[#i - 1];
+	    "HMI_DB".Logs.Shift.IdleTime[#i] :="HMI_DB".Logs.Shift.IdleTime[#i - 1];
+	END_FOR; *)
+	
+END_FUNCTION
+
