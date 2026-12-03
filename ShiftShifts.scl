@@ -1,5 +1,5 @@
 ﻿FUNCTION "ShiftShifts" : Void
-{ S7_Optimized_Access := 'FALSE' }
+{ S7_Optimized_Access := 'TRUE' }
 VERSION : 0.1
    VAR_TEMP 
       i : Int;
